@@ -1,0 +1,65 @@
+schema_version: 1
+
+context:
+  version: "2.1.0"
+
+package:
+  name: cardiac-geometries-core
+  version: ${{ version }}
+
+source:
+  url: https://github.com/finsberg/fenicsx-beat/archive/refs/tags/v{{ version }}.tar.gz
+  sha256: a5a7a918284e67c4abdf9065cf0ff7d8db72977a5195d274a196ce8389a54f90
+
+build:
+  number: 0
+  noarch: python
+  python:
+    entry_points:
+      - "geo=cardiac_geometries_core.cli:app"
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - python-gmsh
+    - rich-click
+
+tests:
+  - python:
+      python_version:
+        - "*"
+      imports:
+        - cardiac_geometries_core
+      pip_check: true
+  - files:
+      source:
+        - tests/
+        - pyproject.toml
+        - .claude-plugin
+    requirements:
+      run:
+        - pytest
+        - pytest-cov
+    script:
+      content:
+        - geo --help
+        - pytest -vs ${TEST_FILES}
+
+
+about:
+  homepage: https://github.com/ComputationalPhysiology/cardiac-geometries-core
+  summary: Gmsh files for cardiac geometries
+  license: MIT
+  license_file: LICENSE
+  documentation: https://computationalphysiology.github.io/cardiac-geometries-core
+  repository: https://github.com/ComputationalPhysiology/cardiac-geometries-core
+
+extra:
+  recipe-maintainers:
+    - finsberg
