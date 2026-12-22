@@ -12,6 +12,7 @@ source:
   sha256: 2781f721cb2807669bc2c9c20d26535a4b081e2d224b8d401bd8dc664095d34c
   patches:
     - 0001-Fix-importlib-metadata.patch
+    - 0002-Add-marker-for-agent-skill.patch
 
 build:
   number: 0
@@ -43,7 +44,6 @@ tests:
       source:
         - tests/
         - pyproject.toml
-        - .claude-plugin
     requirements:
       run:
         - pytest
@@ -51,7 +51,7 @@ tests:
     script:
       content:
         - geo --help
-        - pytest -vs ${TEST_FILES}
+        - pytest -vs ${TEST_FILES} -m "not agent_skill"
 
 
 about:
