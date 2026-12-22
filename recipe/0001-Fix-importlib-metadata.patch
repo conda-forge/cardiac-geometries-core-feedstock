@@ -1,0 +1,27 @@
+From 3135c44ea139e5264ab9eb57a4adbebdca008b7f Mon Sep 17 00:00:00 2001
+From: Henrik Finsberg <henrikfinsberg@hotmail.com>
+Date: Tue, 22 Dec 2026 09:03:06 +0100
+Subject: [PATCH] Fix importlib metadata
+
+---
+ src/cardiac_geometries_core/cli.py | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/cardiac_geometries_core/cli.py b/src/cardiac_geometries_core/cli.py
+index 9ec006b..88938c6 100644
+--- a/src/cardiac_geometries_core/cli.py
++++ b/src/cardiac_geometries_core/cli.py
+@@ -12,7 +12,9 @@ import rich_click as click
+ meta = metadata("cardiac-geometries-core")
+ __version__ = meta["Version"]
+ __author__ = meta["Author-email"]
+-__license__ = meta["License"]
++__license__ = meta["license-expression"]
++__email__ = meta["Author-email"]
++__program_name__ = meta["Name"]
+ 
+ 
+ # The options every generator command that picks a cell type and a backend shares.
+-- 
+2.54.0 (Apple Git-157)
+

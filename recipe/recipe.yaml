@@ -1,0 +1,68 @@
+schema_version: 1
+
+context:
+  version: "2.1.0"
+
+package:
+  name: cardiac-geometries-core
+  version: ${{ version }}
+
+source:
+  url: https://github.com/ComputationalPhysiology/cardiac-geometries-core/archive/refs/tags/v${{ version }}.tar.gz
+  sha256: 2781f721cb2807669bc2c9c20d26535a4b081e2d224b8d401bd8dc664095d34c
+  patches:
+    - 0001-Fix-importlib-metadata.patch
+    - 0002-Add-marker-for-agent-skill.patch
+
+build:
+  number: 0
+  noarch: python
+  python:
+    entry_points:
+      - "geo=cardiac_geometries_core.cli:app"
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - numpy
+    - python-gmsh
+    - rich-click
+
+tests:
+  - python:
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+      imports:
+        - cardiac_geometries_core
+      pip_check: true
+  - files:
+      source:
+        - tests/
+        - pyproject.toml
+    requirements:
+      run:
+        - pytest
+        - pytest-cov
+    script:
+      content:
+        - geo --help
+        - pytest -vs ${TEST_FILES} -m "not agent_skill"
+
+
+about:
+  homepage: https://github.com/ComputationalPhysiology/cardiac-geometries-core
+  summary: Gmsh files for cardiac geometries
+  license: MIT
+  license_file: LICENSE
+  documentation: https://computationalphysiology.github.io/cardiac-geometries-core
+  repository: https://github.com/ComputationalPhysiology/cardiac-geometries-core
+
+extra:
+  recipe-maintainers:
+    - finsberg
