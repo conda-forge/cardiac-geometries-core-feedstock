@@ -1,6 +1,6 @@
 {% set name = "cardiac-geometries-core" %}
 {% set python_min = "3.10" %}
-{% set version = "1.7.0" %}
+{% set version = "2.2.0" %}
 
 package:
   name: {{ name|lower }}
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://files.pythonhosted.org/packages/source/{{ name[0] }}/{{ name }}/cardiac_geometries_core-{{ version }}.tar.gz
-  sha256: a5a7a918284e67c4abdf9065cf0ff7d8db72977a5195d274a196ce8389a54f90
+  sha256: e27f08c9853f064cf0f610f0b792a8d9a6ab729ca883c23fe9f243a2ddcf69d9
 
 build:
   number: 0
