@@ -8,7 +8,7 @@ package:
   version: ${{ version }}
 
 source:
-  url: https://github.com/finsberg/fenicsx-beat/archive/refs/tags/v{{ version }}.tar.gz
+  url: https://github.com/ComputationalPhysiology/cardiac-geometries-core/archive/refs/tags/v{{ version }}.tar.gz
   sha256: a5a7a918284e67c4abdf9065cf0ff7d8db72977a5195d274a196ce8389a54f90
 
 build:
