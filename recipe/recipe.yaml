@@ -10,6 +10,8 @@ package:
 source:
   url: https://github.com/ComputationalPhysiology/cardiac-geometries-core/archive/refs/tags/v${{ version }}.tar.gz
   sha256: 2781f721cb2807669bc2c9c20d26535a4b081e2d224b8d401bd8dc664095d34c
+  patches:
+    - 0001-Fix-importlib-metadata.patch
 
 build:
   number: 0
