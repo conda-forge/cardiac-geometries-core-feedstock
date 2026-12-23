@@ -10,9 +10,6 @@ package:
 source:
   url: https://github.com/ComputationalPhysiology/cardiac-geometries-core/archive/refs/tags/v${{ version }}.tar.gz
   sha256: d7f8c94fdb82c5d38ba981331d5848bc268625ffc77c88daaefee70f77a5affc
-  patches:
-    - 0001-Fix-importlib-metadata.patch
-    - 0002-Add-marker-for-agent-skill.patch
 
 build:
   number: 0
@@ -32,6 +29,7 @@ requirements:
     - numpy
     - python-gmsh
     - rich-click
+    - scipy
 
 tests:
   - python:
